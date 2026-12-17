@@ -32,13 +32,13 @@ jobs:
       security-events: write # upload SARIF to code scanning
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      # Node, npm ci and Chromium's headless shell (enough for the session-cookie test, which logs
+      # in through a real browser), cached per Playwright version; apt only runs if libraries are
+      # missing.
+      - uses: VincentJerico/playwright-ci/setup@v1
         with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      # The session-cookie test logs in through a real browser.
-      - run: npx playwright install --with-deps chromium
+          node-version-file: .node-version
+          browsers: chromium
       - run: npm run app:start
       - run: npx playwright test
       - uses: actions/upload-artifact@v7
