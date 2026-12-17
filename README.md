@@ -1,7 +1,14 @@
-# Security Testing
+<h1>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.svg" />
+  <img alt="Security Testing: Defensive checks against OWASP Juice Shop, running locally in Docker" src=".github/assets/banner-light.svg" width="100%" />
+</picture>
+</h1>
 
 [![CI](https://github.com/VincentJerico/security-testing/actions/workflows/ci.yml/badge.svg)](https://github.com/VincentJerico/security-testing/actions/workflows/ci.yml)
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
+
+<sub>QA portfolio: [01 journey](https://github.com/VincentJerico/qa-engineering-journey) · [02 framework](https://github.com/VincentJerico/playwright-framework-template) · [03 api](https://github.com/VincentJerico/api-testing-framework) · [04 taskflow](https://github.com/VincentJerico/taskflow-under-test) · [05 accessibility](https://github.com/VincentJerico/accessibility-testing) · **06 security** · [07 performance](https://github.com/VincentJerico/performance-testing) · [profile](https://github.com/VincentJerico)</sub>
 
 Defensive security checks a QA team can run in CI. The results are written up in
 [docs/FINDINGS.md](docs/FINDINGS.md). The target is
@@ -89,6 +96,21 @@ container, so it doesn't change the calling job's Node version.
 CI runs the gate against Juice Shop twice: with [its policy](gate/examples/juice-shop.policy.json)
 (S-1 to S-5 accepted, plus the ZAP rules) it must pass, and with a policy that accepts nothing it
 must fail. [`gate.selftest.spec.ts`](tests/gate.selftest.spec.ts) pins the policy logic.
+
+## GitHub Security tab
+
+On every push to `main`, CI uploads both scans to GitHub code scanning, so the findings show up
+in the repo's **Security > Code scanning** view with their history, not only in zip artifacts.
+
+- Trivy's image report is converted to SARIF with `trivy convert`, under the category
+  `trivy-juice-shop`.
+- ZAP has no SARIF output, so [`scripts/zap-to-sarif.ts`](scripts/zap-to-sarif.ts) converts
+  `zap/report.json`, under the category `zap-juice-shop`. ZAP findings are about URLs, not files,
+  so each alert points at the line of [`zap/rules.conf`](zap/rules.conf) that decides whether it
+  fails the build. Informational alerts are left out. A self-test pins the conversion.
+
+These are findings in Juice Shop, the target, not in this repo's code. Pull requests convert the
+reports but don't upload them.
 
 ## Roadmap
 
