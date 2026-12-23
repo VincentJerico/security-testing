@@ -106,13 +106,15 @@ leakage or a hardening gap.
 
 - **Observed:** On 2026-12-23, Trivy found 155 unique high or critical CVEs in the image (47
   critical, 108 high). Most are in Node.js packages. The most affected are `vm2` (45), `tar` (23),
-  `multer` (10), `libssl3` (9) and `handlebars` (7). `vm2` is a sandboxing library that is no
-  longer maintained.
+  `multer` (10), `libssl3` (9) and `handlebars` (7). `vm2` is a sandboxing library, and the app
+  ships version 3.9.17.
 - **Why it's report-only:** The app is vulnerable on purpose, and Trivy's database changes daily,
   so pinned counts would break CI for reasons unrelated to this repo. CI posts the current summary
   on every run and keeps the full JSON.
-- **Recommendation:** For a real app, replace `vm2` (it has no fixed versions), then upgrade the
-  remaining packages and the base image.
+- **Recommendation:** For a real app, deal with `vm2` first. Upgrading it to 3.12.2 covers the 44
+  CVEs that have a fixed version in Trivy's data. CVE-2023-37903, a critical sandbox escape, has
+  none listed, so replacing `vm2` is the safer choice. Then upgrade the remaining packages and the
+  base image.
 
 ## ZAP baseline warnings
 
