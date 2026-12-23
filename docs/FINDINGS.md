@@ -4,7 +4,7 @@
 | --------- | ----------------------------------------------------------------------------------------------------- |
 | Target    | OWASP Juice Shop v18.0.0, run locally in Docker on `localhost:3000`                                   |
 | Mapped to | [OWASP Top 10 (2021)](https://top10.owasp.org/2021/)                                                  |
-| Date      | 2026-10-20                                                                                            |
+| Date      | 2026-10-20 (dependency scan updated 2026-12-23)                                                       |
 | Tester    | Vincent Jerico                                                                                        |
 | Tools     | Playwright 1.63 (API and browser tests), OWASP ZAP 2.17.0 (passive baseline), Trivy 0.76.0, npm audit |
 
@@ -16,7 +16,7 @@ test that turns red if the finding is fixed or a new one appears. Every check al
 that proves it can fail.
 
 The checks found 7 configuration and session findings (S-1 to S-7), 8 passive ZAP warnings that
-CI tracks, and 130 unique high or critical CVEs in the app's dependencies. Two protections already
+CI tracks, and 155 unique high or critical CVEs in the app's dependencies. Two protections already
 work and are guarded: MIME-sniffing protection and clickjacking protection.
 
 All testing was passive or used ordinary requests. Every check is limited to the local app, and
@@ -33,7 +33,7 @@ All testing was passive or used ordinary requests. Every check is limited to the
 | S-5 | Unknown API route returns a 500 page with a stack trace        | A05 Security Misconfiguration          | Low      | `tests/juice-shop.headers.spec.ts`         |
 | S-6 | The login `token` cookie is set without `HttpOnly`             | A07 Identification and Auth Failures   | Medium   | `tests/juice-shop.session.spec.ts`         |
 | S-7 | Order history without a login returns a 500 with a stack trace | A05 Security Misconfiguration          | Low      | `tests/juice-shop.session.spec.ts`         |
-| D-1 | 130 unique high or critical CVEs in the app's dependencies     | A06 Vulnerable and Outdated Components | High     | `scripts/dependency-scan.sh` (report only) |
+| D-1 | 155 unique high or critical CVEs in the app's dependencies     | A06 Vulnerable and Outdated Components | High     | `scripts/dependency-scan.sh` (report only) |
 
 Severity here is a rough rating for this app: High means a known, exploitable weakness class is
 present; Medium means a missing defense that makes other bugs worse; Low means information
@@ -104,9 +104,10 @@ leakage or a hardening gap.
 
 ### D-1 · Vulnerable dependencies
 
-- **Observed:** Trivy found 130 unique high or critical CVEs in the image (46 critical, 84 high).
-  Most are in Node.js packages. The most affected are `vm2` (45), `multer` (10), `libssl3` (9),
-  `tar` (9) and `handlebars` (7). `vm2` is a sandboxing library that is no longer maintained.
+- **Observed:** On 2026-12-23, Trivy found 155 unique high or critical CVEs in the image (47
+  critical, 108 high). Most are in Node.js packages. The most affected are `vm2` (45), `tar` (23),
+  `multer` (10), `libssl3` (9) and `handlebars` (7). `vm2` is a sandboxing library that is no
+  longer maintained.
 - **Why it's report-only:** The app is vulnerable on purpose, and Trivy's database changes daily,
   so pinned counts would break CI for reasons unrelated to this repo. CI posts the current summary
   on every run and keeps the full JSON.
