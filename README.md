@@ -26,7 +26,7 @@ app from OWASP, running locally in Docker.
 | S-5 | The 500 page for an unknown API route shows a stack trace      | Low      |
 | S-6 | The login `token` cookie is set without `HttpOnly`             | Medium   |
 | S-7 | Order history without a login returns a 500 with a stack trace | Low      |
-| D-1 | 130 unique high or critical CVEs in the app's dependencies     | High     |
+| D-1 | 155 unique high or critical CVEs in the app's dependencies     | High     |
 
 Juice Shop is vulnerable on purpose, so finding problems is expected. What this repo shows is the
 method: I observed each S finding by hand, then pinned it with a test that turns red if the finding
@@ -75,7 +75,7 @@ endpoints are checked to refuse requests that carry no token.
 - This repo's own dependencies are gated in CI with `npm audit --audit-level=high`.
 - `npm run scan:deps` scans the Juice Shop image with Trivy 0.76.0 and prints the unique CVEs by
   severity. Juice Shop is deliberately vulnerable, and Trivy's database changes daily, so this
-  scan reports and doesn't gate. `vm2` has the most, with 45 of the 130.
+  scan reports and doesn't gate. On 2026-12-23, `vm2` had the most, with 45 of the 155.
 - The same script first scans [a fixture lockfile](fixtures/vulnerable-lockfile/) that pins a
   lodash version with a known CVE, and fails unless Trivy reports it. That proves the scan
   actually detects known issues.
@@ -110,8 +110,8 @@ must fail. [`gate.selftest.spec.ts`](tests/gate.selftest.spec.ts) pins the polic
 Both images are pinned, so Juice Shop and ZAP don't change between runs. What does change is
 what's known about them: Trivy's database adds new CVEs for packages Juice Shop already ships.
 [`nightly.yml`](.github/workflows/nightly.yml) re-runs every check each night and compares the
-scans with [`baseline/findings.json`](baseline/findings.json): the 130 CVE IDs and 9 ZAP alerts
-from the scan on 2026-11-06.
+scans with [`baseline/findings.json`](baseline/findings.json): the 155 CVE IDs and 9 ZAP alerts
+from the scan on 2026-12-23.
 
 - A new CVE or ZAP alert, or a pinned test that fails, fails the run and opens one issue labelled
   [`security-drift`](https://github.com/VincentJerico/security-testing/issues?q=label%3Asecurity-drift),
