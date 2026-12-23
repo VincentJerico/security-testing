@@ -17,16 +17,16 @@ app from OWASP, running locally in Docker.
 
 ## What it found
 
-| ID  | Finding                                                                                      | Severity |
-| --- | -------------------------------------------------------------------------------------------- | -------- |
-| S-1 | No `Content-Security-Policy` header                                                          | Medium   |
-| S-2 | No `Referrer-Policy` header                                                                  | Low      |
-| S-3 | Deprecated `Feature-Policy` only, no `Permissions-Policy`                                    | Low      |
-| S-4 | `Access-Control-Allow-Origin: *`, so any site can read the API                               | Medium   |
-| S-5 | The 500 page for an unknown API route shows a stack trace                                    | Low      |
-| S-6 | The login `token` cookie is set without `HttpOnly`                                           | Medium   |
-| S-7 | Order history without a login returns a 500 with a stack trace                               | Low      |
-| D-1 | 130 unique high or critical CVEs in the app's dependencies, most of them in Node.js packages | High     |
+| ID  | Finding                                                        | Severity |
+| --- | -------------------------------------------------------------- | -------- |
+| S-1 | No `Content-Security-Policy` header                            | Medium   |
+| S-2 | No `Referrer-Policy` header                                    | Low      |
+| S-3 | Deprecated `Feature-Policy` only, no `Permissions-Policy`      | Low      |
+| S-4 | `Access-Control-Allow-Origin: *`, so any site can read the API | Medium   |
+| S-5 | The 500 page for an unknown API route shows a stack trace      | Low      |
+| S-6 | The login `token` cookie is set without `HttpOnly`             | Medium   |
+| S-7 | Order history without a login returns a 500 with a stack trace | Low      |
+| D-1 | 130 unique high or critical CVEs in the app's dependencies     | High     |
 
 Juice Shop is vulnerable on purpose, so finding problems is expected. What this repo shows is the
 method: I observed each S finding by hand, then pinned it with a test that turns red if the finding
